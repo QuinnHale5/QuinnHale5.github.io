@@ -1,0 +1,271 @@
+/* =============================================
+   scratch.css — Quinn Hale's From-Scratch Page
+   ============================================= */
+
+/* 1. Page body — custom background color */
+body {
+    background-color: #0f1923;
+    color: #e8e8e8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Top navigation bar */
+#scratch-nav {
+    background-color: #1a2a3a;
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #0085a1;
+}
+
+#scratch-nav .brand {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+#scratch-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 24px;
+}
+
+#scratch-nav ul li a {
+    color: #aac8d8;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: color 0.2s;
+}
+
+#scratch-nav ul li a:hover {
+    color: #ffffff;
+}
+
+/* 3. Hero / header section div */
+#hero {
+    background: linear-gradient(135deg, #0d2137 0%, #1a4a6b 50%, #0d2137 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 80px 30px 60px;
+    border-bottom: 3px solid #0085a1;
+}
+
+#hero h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 3rem;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+#hero p.subtitle {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.15rem;
+    color: #aac8d8;
+    max-width: 600px;
+    margin: 0 auto 24px;
+}
+
+#hero a.anchor-btn {
+    background-color: #0085a1;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 28px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+#hero a.anchor-btn:hover {
+    background-color: #006b82;
+}
+
+/* 4. Main content wrapper div */
+#main-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 30px;
+}
+
+/* 5. Section headings */
+.section-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.9rem;
+    color: #5ecfea;
+    border-left: 5px solid #0085a1;
+    padding-left: 16px;
+    margin-bottom: 20px;
+    margin-top: 50px;
+}
+
+/* 6. Card / highlight box */
+.card-box {
+    background-color: #1a2a3a;
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 30px;
+    border: 1px solid #2a4a60;
+}
+
+.card-box p {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    color: #d0dde6;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* 7. Lists */
+ol.football-timeline {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    color: #d0dde6;
+    line-height: 2;
+    padding-left: 24px;
+}
+
+ol.football-timeline li {
+    margin-bottom: 8px;
+}
+
+ul.highlights {
+    list-style: none;
+    padding-left: 8px;
+}
+
+ul.highlights li::before {
+    content: "▸ ";
+    color: #0085a1;
+    font-weight: bold;
+}
+
+ul.highlights li {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #aac8d8;
+    margin-bottom: 6px;
+}
+
+/* 8. Image styling */
+.scratch-img {
+    width: 100%;
+    max-width: 700px;
+    display: block;
+    margin: 0 auto 14px;
+    border-radius: 8px;
+    border: 3px solid #0085a1;
+}
+
+.img-caption {
+    text-align: center;
+    font-style: italic;
+    color: #7a9db0;
+    font-size: 0.88rem;
+    margin-bottom: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 9. Video and Tableau embeds */
+.embed-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border: 2px solid #2a4a60;
+}
+
+.embed-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 10. Tableau container (not ratio-based) */
+#tableau-container {
+    background-color: #1a2a3a;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #2a4a60;
+    margin-bottom: 30px;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* 11. App link button */
+.app-link-box {
+    background: linear-gradient(135deg, #0085a1, #005f75);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    margin: 40px 0;
+}
+
+.app-link-box h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.app-link-box p {
+    color: #cce8f0;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-link-box a {
+    background-color: #ffffff;
+    color: #0085a1;
+    text-decoration: none;
+    padding: 10px 28px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.app-link-box a:hover {
+    background-color: #e0f4f8;
+}
+
+/* 12. Divider */
+.scratch-divider {
+    border: none;
+    border-top: 2px solid #2a4a60;
+    margin: 40px 0;
+}
+
+/* 13. Footer */
+#scratch-footer {
+    background-color: #0a1520;
+    color: #7a9db0;
+    text-align: center;
+    padding: 24px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.88rem;
+    border-top: 2px solid #1a3a50;
+    margin-top: 40px;
+}
+
+#scratch-footer a {
+    color: #0085a1;
+    text-decoration: none;
+}
+
+#scratch-footer a:hover {
+    text-decoration: underline;
+}

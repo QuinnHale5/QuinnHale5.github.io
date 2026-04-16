@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football IQ Quiz — Quinn Hale</title>
+    <style>
+        /* ===== BASE ===== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #0f1923;
+            color: #e8e8e8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            background-color: #1a2a3a;
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #0085a1;
+        }
+        nav .brand {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+        nav a.back-link {
+            color: #aac8d8;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        nav a.back-link:hover { color: #fff; }
+
+        /* ===== MAIN ===== */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* ===== QUIZ CARD ===== */
+        #quiz-card {
+            background-color: #1a2a3a;
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 680px;
+            border: 1px solid #2a4a60;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        /* ===== START SCREEN ===== */
+        #start-screen { text-align: center; }
+        #start-screen .emoji { font-size: 4rem; margin-bottom: 16px; }
+        #start-screen h1 {
+            font-size: 2rem;
+            color: #5ecfea;
+            margin-bottom: 12px;
+            font-family: Georgia, serif;
+        }
+        #start-screen p {
+            color: #aac8d8;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        #progress-bar-container {
+            background-color: #0f1923;
+            border-radius: 8px;
+            height: 8px;
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #0085a1, #5ecfea);
+            border-radius: 8px;
+            transition: width 0.4s ease;
+        }
+        #progress-label {
+            font-size: 0.8rem;
+            color: #7a9db0;
+            margin-bottom: 6px;
+            text-align: right;
+        }
+
+        /* ===== QUESTION ===== */
+        #question-number {
+            font-size: 0.8rem;
+            color: #0085a1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        #question-text {
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 28px;
+            line-height: 1.5;
+            font-family: Georgia, serif;
+        }
+
+        /* ===== ANSWER OPTIONS ===== */
+        #options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background-color: #0f1923;
+            color: #d0dde6;
+            border: 2px solid #2a4a60;
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .option-btn:hover:not(:disabled) {
+            border-color: #0085a1;
+            background-color: #162433;
+            color: #ffffff;
+        }
+        .option-btn.correct {
+            background-color: #0a3d2e;
+            border-color: #2ecc71;
+            color: #2ecc71;
+        }
+        .option-btn.wrong {
+            background-color: #3d0a0a;
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+        .option-btn:disabled { cursor: default; }
+
+        /* ===== FEEDBACK ===== */
+        #feedback {
+            margin-top: 20px;
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            display: none;
+        }
+        #feedback.correct {
+            background-color: #0a3d2e;
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+        #feedback.wrong {
+            background-color: #3d0a0a;
+            border: 1px solid #e74c3c;
+            color: #f0a0a0;
+        }
+
+        /* ===== NEXT BUTTON ===== */
+        #next-btn {
+            display: none;
+            margin-top: 24px;
+            width: 100%;
+            background-color: #0085a1;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        #next-btn:hover { background-color: #006b82; }
+
+        /* ===== RESULTS SCREEN ===== */
+        #results-screen { text-align: center; display: none; }
+        #results-screen .trophy { font-size: 4rem; margin-bottom: 16px; }
+        #results-screen h2 {
+            font-size: 2rem;
+            color: #5ecfea;
+            margin-bottom: 8px;
+            font-family: Georgia, serif;
+        }
+        #score-display {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 16px 0;
+        }
+        #score-display span {
+            font-size: 1.2rem;
+            color: #aac8d8;
+        }
+        #result-message {
+            color: #aac8d8;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .result-btn {
+            background-color: #0085a1;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 6px;
+            transition: background-color 0.2s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .result-btn:hover { background-color: #006b82; }
+        .result-btn.secondary {
+            background-color: #2a4a60;
+        }
+        .result-btn.secondary:hover { background-color: #1a3a50; }
+
+        /* ===== STREAK BADGE ===== */
+        #streak-badge {
+            display: inline-block;
+            background-color: #f39c12;
+            color: #000;
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        /* ===== BUTTONS ===== */
+        .start-btn {
+            background-color: #0085a1;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .start-btn:hover { background-color: #006b82; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #0a1520;
+            text-align: center;
+            padding: 16px;
+            font-size: 0.8rem;
+            color: #7a9db0;
+            border-top: 2px solid #1a3a50;
+        }
+        footer a { color: #0085a1; text-decoration: none; }
+
+        /* ===== DIFFICULTY PICKER ===== */
+        .difficulty-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .diff-btn {
+            border: 2px solid #2a4a60;
+            background: #0f1923;
+            color: #aac8d8;
+            border-radius: 20px;
+            padding: 7px 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .diff-btn.active, .diff-btn:hover {
+            border-color: #0085a1;
+            background-color: #0085a1;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a class="brand" href="fromScratch.html">← Football Page</a>
+        <a class="back-link" href="index.html">Quinn's Profile Home</a>
+    </nav>
+
+    <main>
+        <div id="quiz-card">
+
+            <!-- ===== START SCREEN ===== -->
+            <div id="start-screen">
+                <div class="emoji">🏈</div>
+                <h1>Football IQ Quiz</h1>
+                <p>
+                    Think you know college football? Answer 10 questions to find out how
+                    high your football IQ really is. Choose your difficulty, then go!
+                </p>
+                <div class="difficulty-row">
+                    <button class="diff-btn active" data-diff="all" onclick="setDifficulty(this, 'all')">All Questions</button>
+                    <button class="diff-btn" data-diff="easy" onclick="setDifficulty(this, 'easy')">Easier</button>
+                    <button class="diff-btn" data-diff="hard" onclick="setDifficulty(this, 'hard')">Harder</button>
+                </div>
+                <button class="start-btn" onclick="startQuiz()">Start Quiz →</button>
+            </div>
+
+            <!-- ===== QUIZ SCREEN ===== -->
+            <div id="quiz-screen" style="display:none;">
+                <div id="progress-label"></div>
+                <div id="progress-bar-container">
+                    <div id="progress-bar" style="width:0%"></div>
+                </div>
+                <div id="question-number"></div>
+                <div id="question-text"></div>
+                <div id="options"></div>
+                <div id="feedback"></div>
+                <button id="next-btn" onclick="nextQuestion()">Next Question →</button>
+            </div>
+
+            <!-- ===== RESULTS SCREEN ===== -->
+            <div id="results-screen">
+                <div class="trophy" id="trophy-emoji">🏆</div>
+                <h2>Quiz Complete!</h2>
+                <div id="score-display"></div>
+                <p id="result-message"></p>
+                <div>
+                    <button class="result-btn" onclick="startQuiz()">Try Again</button>
+                    <button class="result-btn secondary" onclick="goHome()">← Back to Football Page</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>Made by Quinn Hale &mdash; <a href="fromScratch.html">Football Page</a> &mdash; <a href="index.html">Home</a></p>
+    </footer>
+
+    <script>
+        // ===== ALL QUESTIONS =====
+        const allQuestions = [
+            // EASY
+            {
+                difficulty: 'easy',
+                question: "How many players are on the field for one team in American football?",
+                options: ["9", "10", "11", "12"],
+                answer: 2,
+                explanation: "Each team fields exactly 11 players at a time."
+            },
+            {
+                difficulty: 'easy',
+                question: "How many points is a touchdown worth?",
+                options: ["3", "6", "7", "8"],
+                answer: 1,
+                explanation: "A touchdown scores 6 points, with a potential extra point or two-point conversion after."
+            },
+            {
+                difficulty: 'easy',
+                question: "How long is an NFL/college football field (end zone to end zone)?",
+                options: ["80 yards", "100 yards", "110 yards", "120 yards"],
+                answer: 1,
+                explanation: "The playing field is 100 yards from goal line to goal line, plus two 10-yard end zones."
+            },
+            {
+                difficulty: 'easy',
+                question: "How many downs does the offense get to advance 10 yards for a first down?",
+                options: ["3", "4", "5", "2"],
+                answer: 1,
+                explanation: "The offense has 4 downs to gain 10 yards and earn a new set of downs."
+            },
+            {
+                difficulty: 'easy',
+                question: "Which BYU bowl game capped their 2024-25 championship season?",
+                options: ["Fiesta Bowl", "Cotton Bowl", "Pop-Tarts Bowl", "Rose Bowl"],
+                answer: 2,
+                explanation: "BYU won the 2025 Pop-Tarts Bowl to cap their championship season."
+            },
+            // MEDIUM
+            {
+                difficulty: 'easy',
+                question: "What is the name of the Big 12 Conference's football championship game venue city in 2024?",
+                options: ["Las Vegas", "Dallas", "Kansas City", "Arlington"],
+                answer: 3,
+                explanation: "The 2024 Big 12 Championship was held in Arlington, Texas at AT&T Stadium."
+            },
+            {
+                difficulty: 'hard',
+                question: "In college football, what is the penalty for holding in the offensive backfield?",
+                options: ["5 yards", "10 yards", "15 yards", "Loss of down"],
+                answer: 1,
+                explanation: "Offensive holding is a 10-yard penalty in college and NFL football."
+            },
+            {
+                difficulty: 'hard',
+                question: "What year did the College Football Playoff expand from 4 to 12 teams?",
+                options: ["2022", "2023", "2024", "2025"],
+                answer: 2,
+                explanation: "The CFP expanded to a 12-team format for the 2024 season (the 2024-25 bowl cycle)."
+            },
+            {
+                difficulty: 'hard',
+                question: "What is a 'Cover 2' defense?",
+                options: [
+                    "Two linebackers rushing the quarterback",
+                    "Two safeties each covering half the deep field",
+                    "Two cornerbacks in man coverage",
+                    "Two defensive tackles lined up inside"
+                ],
+                answer: 1,
+                explanation: "Cover 2 splits the deep field between two safeties, with corners and linebackers covering underneath zones."
+            },
+            {
+                difficulty: 'hard',
+                question: "What does 'RPO' stand for in modern football offenses?",
+                options: [
+                    "Run-Pass Option",
+                    "Reverse Play Option",
+                    "Read-Pass-Out",
+                    "Run-Position-Offense"
+                ],
+                answer: 0,
+                explanation: "RPO stands for Run-Pass Option, where the QB reads a defender post-snap to decide run or pass."
+            },
+            {
+                difficulty: 'hard',
+                question: "Which conference did BYU join in 2023?",
+                options: ["Pac-12", "SEC", "ACC", "Big 12"],
+                answer: 3,
+                explanation: "BYU joined the Big 12 Conference in 2023, moving from independent status."
+            },
+            {
+                difficulty: 'easy',
+                question: "A field goal is worth how many points?",
+                options: ["1", "2", "3", "4"],
+                answer: 2,
+                explanation: "A successful field goal kick through the uprights scores 3 points."
+            },
+            {
+                difficulty: 'hard',
+                question: "In college football, what is the 'targeting' rule designed to protect?",
+                options: [
+                    "Quarterbacks from late hits",
+                    "Defenseless players from helmet-to-helmet contact",
+                    "Wide receivers from pass interference",
+                    "Kickers from being blocked"
+                ],
+                answer: 1,
+                explanation: "Targeting protects defenseless players from illegal contact to the head or neck area, resulting in ejection."
+            },
+            {
+                difficulty: 'easy',
+                question: "What position throws the ball in a standard football offense?",
+                options: ["Running back", "Wide receiver", "Quarterback", "Tight end"],
+                answer: 2,
+                explanation: "The quarterback is the primary passer and field general of the offense."
+            },
+            {
+                difficulty: 'hard',
+                question: "What is a 'nickel' defense?",
+                options: [
+                    "5 defensive linemen",
+                    "A defense with 5 defensive backs",
+                    "A defense using 5 linebackers",
+                    "5-yard coverage zone"
+                ],
+                answer: 1,
+                explanation: "A nickel defense uses 5 defensive backs (the extra DB replaces a linebacker), often used in passing situations."
+            }
+        ];
+
+        let selectedDifficulty = 'all';
+        let questions = [];
+        let current = 0;
+        let score = 0;
+        let streak = 0;
+        let answered = false;
+
+        function setDifficulty(btn, diff) {
+            document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedDifficulty = diff;
+        }
+
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function startQuiz() {
+            let pool = selectedDifficulty === 'all'
+                ? allQuestions
+                : allQuestions.filter(q => q.difficulty === selectedDifficulty);
+
+            if (pool.length < 10) pool = allQuestions; // fallback
+            questions = shuffle(pool).slice(0, 10);
+            current = 0;
+            score = 0;
+            streak = 0;
+
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('results-screen').style.display = 'none';
+            document.getElementById('quiz-screen').style.display = 'block';
+
+            showQuestion();
+        }
+
+        function showQuestion() {
+            answered = false;
+            const q = questions[current];
+            const total = questions.length;
+
+            document.getElementById('progress-label').textContent = `Question ${current + 1} of ${total}`;
+            document.getElementById('progress-bar').style.width = `${(current / total) * 100}%`;
+            document.getElementById('question-number').textContent = `Q${current + 1}`;
+            document.getElementById('question-text').innerHTML =
+                q.question + (streak >= 3 ? ` <span id="streak-badge">🔥 ${streak} streak</span>` : '');
+
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt;
+                btn.onclick = () => selectAnswer(i);
+                optionsDiv.appendChild(btn);
+            });
+
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+        }
+
+        function selectAnswer(index) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[current];
+            const buttons = document.querySelectorAll('.option-btn');
+            const feedback = document.getElementById('feedback');
+
+            buttons.forEach(b => b.disabled = true);
+            buttons[q.answer].classList.add('correct');
+
+            if (index === q.answer) {
+                score++;
+                streak++;
+                buttons[index].classList.add('correct');
+                feedback.className = 'correct';
+                feedback.innerHTML = `✅ <strong>Correct!</strong> ${q.explanation}`;
+            } else {
+                streak = 0;
+                buttons[index].classList.add('wrong');
+                feedback.className = 'wrong';
+                feedback.innerHTML = `❌ <strong>Not quite.</strong> The correct answer was "<strong>${q.options[q.answer]}</strong>". ${q.explanation}`;
+            }
+
+            feedback.style.display = 'block';
+            document.getElementById('next-btn').style.display = 'block';
+            document.getElementById('next-btn').textContent =
+                current === questions.length - 1 ? 'See Results 🏆' : 'Next Question →';
+        }
+
+        function nextQuestion() {
+            current++;
+            if (current >= questions.length) {
+                showResults();
+            } else {
+                showQuestion();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').style.display = 'none';
+            const results = document.getElementById('results-screen');
+            results.style.display = 'block';
+
+            const pct = Math.round((score / questions.length) * 100);
+            document.getElementById('score-display').innerHTML =
+                `${score} <span>/ ${questions.length} correct (${pct}%)</span>`;
+
+            let trophy = '🏈';
+            let msg = '';
+            if (pct === 100) {
+                trophy = '🏆';
+                msg = "Perfect score! You have elite football knowledge. Coaching staff material.";
+            } else if (pct >= 80) {
+                trophy = '🥇';
+                msg = "Outstanding! You clearly know your football inside and out.";
+            } else if (pct >= 60) {
+                trophy = '🎯';
+                msg = "Solid showing! You know your stuff, but there's still some film to watch.";
+            } else if (pct >= 40) {
+                trophy = '📚';
+                msg = "Not bad for a casual fan. Hit the film room and come back stronger.";
+            } else {
+                trophy = '🔄';
+                msg = "Time to study up! Even the greats started by learning the basics.";
+            }
+
+            document.getElementById('trophy-emoji').textContent = trophy;
+            document.getElementById('result-message').textContent = msg;
+        }
+
+        function goHome() {
+            window.location.href = 'fromScratch.html';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football - Quinn Hale</title>
+    <!-- Custom stylesheet created from scratch (requirement) -->
+    <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body>
+
+    <!-- ===== NAVIGATION (back to professional pages) ===== -->
+    <nav id="scratch-nav">
+        <a class="brand" href="index.html">Quinn Hale</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About / Résumé</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="app.html">🎮 Mini App</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== HERO / PAGE HEADER ===== -->
+    <!-- ON-PAGE ANCHOR TARGET: #top -->
+    <div id="hero">
+        <h1>Football &amp; Me</h1>
+        <p class="subtitle">
+            A look at the game that shaped who I am — from backyard throws
+            to the BYU national championship.
+        </p>
+        <!-- ON-PAGE ANCHOR: clicking this jumps to #career section -->
+        <a class="anchor-btn" href="#career">Jump to My Career ↓</a>
+    </div>
+
+    <!-- ===== MAIN CONTENT DIV ===== -->
+    <div id="main-content">
+
+        <!-- ===== SECTION 1: About Football ===== -->
+        <h2 class="section-title">Why Football?</h2>
+
+        <div class="card-box">
+            <p>
+                Football is more than a sport — it's a laboratory for life. Every snap teaches you
+                something: how to respond under pressure, how to trust the person next to you, how to
+                fail fast and correct faster. I first fell in love with the game in youth leagues in
+                Utah, and it carried me all the way to the Division I stage at BYU.
+            </p>
+        </div>
+
+        <!-- IMAGE (not from Bootstrap theme) -->
+        <img
+            class="scratch-img"
+            src="assets/img/IMG_4332.JPEG"
+            alt="BYU 2025 National Championship celebration"
+        >
+        <p class="img-caption">BYU Cougars — 2025 Pop-Tarts Bowl National Champions</p>
+
+        <hr class="scratch-divider">
+
+        <!-- ===== SECTION 2: Career Timeline ===== -->
+        <!-- ON-PAGE ANCHOR TARGET: #career -->
+        <h2 class="section-title" id="career">My Football Career</h2>
+
+        <div class="card-box">
+            <p>
+                From high school to college, here's a breakdown of my football journey and
+                the highlights from each chapter.
+            </p>
+        </div>
+
+        <!--
+            REQUIREMENT: Ordered list with an unordered list nested inside each item.
+        -->
+        <ol class="football-timeline">
+            <li>
+                <strong>Westlake High School (2019)</strong>
+                <ul class="highlights">
+                    <li>First varsity season — earned All-Region honors</li>
+                    <li>Helped lead team to regional playoffs</li>
+                    <li>Developed fundamentals under Coach Johnson's staff</li>
+                </ul>
+            </li>
+            <li>
+                <strong>Corner Canyon High School (2020–2022)</strong>
+                <ul class="highlights">
+                    <li>Transferred and competed for state championship contender</li>
+                    <li>Earned statewide recognition, college recruitment interest</li>
+                    <li>Part of a program known for producing D-I talent</li>
+                </ul>
+            </li>
+            <li>
+                <strong>BYU Cougars (2022–2025)</strong>
+                <ul class="highlights">
+                    <li>Competed at the Division I level in the Big 12 Conference</li>
+                    <li>Part of Big 12 Championship run in 2024</li>
+                    <li>Member of 2025 Pop-Tarts Bowl national championship team</li>
+                    <li>Balanced full academic load while practicing 20+ hours/week</li>
+                </ul>
+            </li>
+        </ol>
+
+        <hr class="scratch-divider">
+
+        <!-- ===== SECTION 3: YouTube Video ===== -->
+        <h2 class="section-title">BYU Championship Highlights</h2>
+
+        <div class="card-box">
+            <p>
+                Watch the BYU Cougars dominate during their championship run. This video
+                captures the energy and heart that defined our season.
+            </p>
+        </div>
+
+        <!-- EMBEDDED YOUTUBE VIDEO (requirement) -->
+        <div class="embed-wrapper">
+            <iframe
+                src="https://www.youtube.com/embed/JoMEXKFRFTQ"
+                title="BYU Football Highlights"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <hr class="scratch-divider">
+
+        <!-- ===== SECTION 4: Tableau Data Visualization ===== -->
+        <h2 class="section-title">Big 12 Football Stats (Interactive)</h2>
+
+        <div class="card-box">
+            <p>
+                The chart below shows an interactive Tableau visualization of college football data.
+                Hover over data points to explore the numbers behind the game.
+            </p>
+        </div>
+
+        <!-- LIVE INTERACTIVE TABLEAU EMBED (requirement) -->
+        <div id="tableau-container">
+            <div class='tableauPlaceholder' style='position: relative; width: 100%; overflow: hidden;'>
+                <noscript>
+                    <a href='https://public.tableau.com/views/CFBStats/Dashboard1'>
+                        <img alt='College Football Stats' src='https://public.tableau.com/static/images/CF/CFBStats/Dashboard1/1_rss.png' style='border: none' />
+                    </a>
+                </noscript>
+                <object class='tableauViz' style='display:none; width:100%; height:500px;'>
+                    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                    <param name='embed_code_version' value='3' />
+                    <param name='site_root' value='' />
+                    <param name='name' value='CFBStats&#47;Dashboard1' />
+                    <param name='tabs' value='no' />
+                    <param name='toolbar' value='yes' />
+                    <param name='animate_transition' value='yes' />
+                    <param name='display_static_image' value='yes' />
+                    <param name='display_spinner' value='yes' />
+                    <param name='display_overlay' value='yes' />
+                    <param name='display_count' value='yes' />
+                    <param name='language' value='en-US' />
+                </object>
+            </div>
+            <script type='text/javascript'>
+                var divElement = document.querySelector('.tableauPlaceholder');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                vizElement.style.width = '100%';
+                vizElement.style.height = '500px';
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+        </div>
+
+        <hr class="scratch-divider">
+
+        <!-- ===== SECTION 5: Lessons from the Game ===== -->
+        <h2 class="section-title">Lessons Football Taught Me</h2>
+
+        <div class="card-box">
+            <p>
+                Every season — good or bad — deposits something in you that no classroom can replicate.
+                Here are the biggest lessons the game gave me that I carry into everything else I do.
+            </p>
+        </div>
+
+        <ul class="highlights">
+            <li>Discipline beats motivation — show up even when you don't feel like it</li>
+            <li>Trust is built in practice, not in games</li>
+            <li>The team's success matters more than any individual stat line</li>
+            <li>Adversity reveals character — every setback is a setup</li>
+            <li>Preparation is the only thing you can fully control</li>
+        </ul>
+
+        <hr class="scratch-divider">
+
+        <!-- ===== LINK TO WEB APP ===== -->
+        <div class="app-link-box">
+            <h3>🏈 Try the Football IQ Quiz</h3>
+            <p>Think you know college football? Test your knowledge with this quick quiz I built.</p>
+            <a href="app.html">Take the Quiz →</a>
+        </div>
+
+    </div><!-- end #main-content -->
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="scratch-footer">
+        <p>Quinn Hale &mdash; BYU Student &amp; Athlete &mdash; 2025</p>
+        <p>
+            <a href="index.html">Home</a> &nbsp;|&nbsp;
+            <a href="about.html">About / Résumé</a> &nbsp;|&nbsp;
+            <a href="contact.html">Contact</a>
+        </p>
+    </footer>
+
+</body>
+</html>
